@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d982a5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gym with Vika">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Gym with Vika</title>
+<style>
+:root{--pink:#d982a5;--dark:#382b33;--muted:#987e8c;--bg:#fff8fb;--line:#f0e1e8;--soft:#f9eaf0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
+header{padding:20px 18px 14px;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:#b96d8d;font-weight:800}.brand{font-size:24px;font-weight:850;margin-top:4px}.flower{background:#f7e2eb;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:23px}
+main{padding:0 15px;max-width:700px;margin:auto}.screen{display:none}.screen.active{display:block}h2{font-size:21px;margin:8px 0 14px}h3{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}.hero{background:linear-gradient(130deg,#e7a8c0,#bb7193);color:white;padding:21px;border-radius:23px;margin-bottom:17px}.hero h2{font-size:25px;margin:10px 0 5px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;text-align:left;color:var(--dark)}.tile .emoji{font-size:25px;display:block;margin-bottom:7px}.btn{border:0;border-radius:12px;background:var(--pink);color:white;padding:12px 15px;font-weight:750;font-size:13px}.btn.secondary{background:var(--soft);color:#a85c7d}.btn.full{width:100%;margin-top:9px}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:9px}.tab{border:0;border-radius:22px;background:var(--soft);padding:8px 12px;font-size:12px;white-space:nowrap;color:var(--dark)}.tab.active{background:var(--pink);color:white}.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--dark);font-size:14px}.exercise{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}.exhead{display:flex;gap:11px;align-items:center}.expic{width:76px;height:76px;flex:none;border-radius:13px;background:linear-gradient(145deg,#f8e5ed,#fdf5f8);display:grid;place-items:center;font-size:34px}.tag{font-size:10px;background:var(--soft);color:#a65d7e;border-radius:20px;padding:5px 8px;display:inline-block}.small{font-size:11px;color:var(--muted)}.setrow{display:grid;grid-template-columns:30px 1fr 1fr 36px;gap:6px;align-items:center;margin-top:7px}.setrow input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px}.setrow button{border:0;border-radius:9px;background:var(--soft);height:34px;color:#a65d7e}.bar{height:8px;border-radius:9px;background:#f5e5eb;overflow:hidden}.bar i{display:block;height:100%;background:var(--pink)}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:#bd6489;font-weight:800}.nav span{font-size:19px}.hidden{display:none!important}.photo{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.exercise-detail{background:#fff4f8;border-radius:12px;padding:10px;margin-top:10px;font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">YOUR PERSONAL FITNESS SPACE</div><div class="brand">Gym with Vika ♡</div></div><div class="flower">🌸</div></header>
+<main>
+<section class="screen active" id="home">
+ <div class="hero"><div class="eyebrow" style="color:#fff">YOUR FITNESS JOURNEY</div><h2>Stronger every day ✨</h2><div style="font-size:13px">Твоё тело. Твой темп. Твой прогресс.</div><button class="btn" style="background:white;color:#b96d8d;margin-top:16px" onclick="go('library')">Открыть библиотеку →</button></div>
+ <h2>Твои направления</h2><div class="grid">
+ <button class="tile" onclick="filterCat('Силовые')"><span class="emoji">🏋️</span><b>Силовые</b><div class="muted">Мышцы и сила</div></button>
+ <button class="tile" onclick="filterCat('Кор')"><span class="emoji">🎯</span><b>Кор и пресс</b><div class="muted">Стабильность корпуса</div></button>
+ <button class="tile" onclick="filterCat('Кардио')"><span class="emoji">🏃‍♀️</span><b>Кардио</b><div class="muted">Выносливость</div></button>
+ <button class="tile" onclick="filterCat('Восстановление')"><span class="emoji">🧘‍♀️</span><b>Восстановление</b><div class="muted">Мобильность и отдых</div></button></div>
+ <div class="panel" style="margin-top:14px"><div class="row"><b>Моя тренировка</b><span class="tag" id="planCount">0 упражнений</span></div><p class="muted">Собери свой комплекс из библиотеки.</p><button class="btn full" onclick="go('builder')">Открыть конструктор</button></div>
+ <div class="panel"><b>Готовая программа A / B / C</b><div class="tabs" style="margin-top:12px"><button class="tab" onclick="loadDay('A')">A · Ноги</button><button class="tab" onclick="loadDay('B')">B · Верх</button><button class="tab" onclick="loadDay('C')">C · Всё тело</button></div><div class="muted">3 тренировки в неделю · отдых между силовыми днями.</div></div>
+ <div class="grid"><div class="stat"><div class="muted">Завершено тренировок</div><b style="font-size:24px" id="homeSessions">0</b></div><div class="stat"><div class="muted">Последний вес</div><b style="font-size:24px" id="homeWeight">—</b></div></div>
+</section>
+<section class="screen" id="library">
+ <div class="eyebrow">EXERCISE DATABASE</div><h2>Библиотека упражнений</h2><input class="field" id="search" placeholder="⌕  Найти упражнение..." oninput="renderLibrary()">
+ <div class="tabs" id="filters" style="margin-top:10px"><button class="tab active" data-cat="Все" onclick="filterCat('Все')">Все</button><button class="tab" data-cat="Силовые" onclick="filterCat('Силовые')">Силовые</button><button class="tab" data-cat="Кор" onclick="filterCat('Кор')">Кор</button><button class="tab" data-cat="Кардио" onclick="filterCat('Кардио')">Кардио</button><button class="tab" data-cat="Восстановление" onclick="filterCat('Восстановление')">Растяжка</button></div>
+ <div id="libraryList"></div>
+ <p class="muted">Карточки содержат визуальные обозначения и пошаговую технику. Фотографии и видео-демонстрации можно подключить отдельной подборкой в следующем обновлении.</p>
+</section>
+<section class="screen" id="builder">
+ <div class="eyebrow">CUSTOM WORKOUT</div><h2>Конструктор тренировок 💗</h2><input id="workoutName" class="field" value="Моя тренировка" placeholder="Название комплекса">
+ <div class="panel" style="margin-top:12px"><div class="row"><b>Мой комплекс</b><span class="tag" id="builderCount">0</span></div><div id="planList" class="muted" style="margin-top:10px">Пока пусто. Добавь упражнения из библиотеки.</div></div>
+ <button class="btn full" onclick="go('library')">＋ Добавить упражнения</button><button class="btn full" style="background:#b56b8d" onclick="startWorkout()">Начать комплекс →</button>
+</section>
+<section class="screen" id="workout">
+ <div class="eyebrow">WORKOUT IN PROGRESS</div><h2 id="workoutTitle">Тренировка</h2><div class="panel"><div class="row"><b>Прогресс</b><span class="muted" id="sessionCount">0/0</span></div><div class="bar" style="margin-top:10px"><i id="sessionBar" style="width:0%"></i></div></div>
+ <div id="sessionList"></div>
+ <div class="panel"><b>⏱ Таймер отдыха</b><div id="clock" style="font-size:39px;font-weight:850;text-align:center;margin:15px">01:30</div><div class="tabs"><button class="tab" onclick="setTime(60)">60 сек</button><button class="tab" onclick="setTime(90)">90 сек</button><button class="tab" onclick="setTime(120)">120 сек</button></div><button class="btn full" id="timerButton" onclick="toggleTimer()">Старт</button><button class="btn secondary full" onclick="resetTimer()">Сброс</button></div>
+ <button class="btn full" onclick="finishWorkout()">Завершить тренировку ✓</button>
+</section>
+<section class="screen" id="progress">
+ <div class="eyebrow">YOUR HISTORY</div><h2>Прогресс 🌷</h2><div class="grid"><div class="stat"><div class="muted">Тренировки</div><b style="font-size:23px" id="totalSessions">0</b></div><div class="stat"><div class="muted">Текущий вес</div><b style="font-size:23px" id="currentWeight">—</b></div></div>
+ <div class="panel" style="margin-top:12px"><b>Измерение веса</b><div style="display:flex;gap:8px;margin-top:10px"><input class="field" type="number" step=".1" id="weightValue" placeholder="Вес, кг"><button class="btn" onclick="addWeight()">Сохранить</button></div><div id="weightHistory" class="muted" style="margin-top:10px"></div></div>
+ <div class="panel"><b>История тренировок</b><div id="history" class="muted" style="margin-top:10px">Пока нет записей.</div></div>
+</section>
+<section class="screen" id="photos">
+ <div class="eyebrow">YOUR TRANSFORMATION</div><h2>Фото прогресса 📸</h2><p class="muted">Фотографируйся раз в 2–4 недели при похожем освещении.</p>
+ <div class="panel"><input type="file" id="photoFile" accept="image/*" multiple class="field"><p class="muted">Фото сохраняются локально в этом браузере. Не очищай данные сайта, если хочешь их сохранить.</p></div><div id="photoGrid" class="grid"></div>
+</section>
+<section class="screen" id="nutrition">
+ <div class="eyebrow">FUEL YOUR BODY</div><h2>Дневник питания 🥑</h2>
+ <div class="panel"><b>Дневные ориентиры</b><div class="grid" style="margin-top:10px"><label class="muted">Ккал<input class="field" id="goalCal" type="number" value="1700"></label><label class="muted">Белки, г<input class="field" id="goalP" type="number" value="110"></label><label class="muted">Жиры, г<input class="field" id="goalF" type="number" value="55"></label><label class="muted">Углеводы, г<input class="field" id="goalC" type="number" value="180"></label></div><button class="btn full" onclick="saveGoals()">Сохранить цели</button></div>
+ <div class="panel"><div class="row"><b>Съедено сегодня</b><b id="calTotal">0 ккал</b></div><div id="macroSummary" class="grid" style="margin-top:12px"></div></div>
+ <div class="panel"><b>Добавить еду</b><input id="foodName" class="field" style="margin-top:10px" placeholder="Например, рис с тунцом"><div class="grid" style="margin-top:8px"><input id="foodCal" class="field" type="number" placeholder="Ккал"><input id="foodP" class="field" type="number" placeholder="Белки"><input id="foodF" class="field" type="number" placeholder="Жиры"><input id="foodC" class="field" type="number" placeholder="Углеводы"></div><button class="btn full" onclick="addFood()">Добавить</button></div><div class="panel"><b>Записи</b><div id="foodList" class="muted" style="margin-top:10px"></div></div>
+</section>
+<section class="screen" id="guide">
+ <div class="eyebrow">TRAIN SMART</div><h2>Памятка тренировок</h2>
+ <div class="panel"><b>Силовые</b><p class="muted">Выбирай вес, при котором последние повторы сложные, но техника остаётся чистой. Оставляй примерно 2–3 повтора в запасе.</p></div>
+ <div class="panel"><b>Кор</b><p class="muted">Тренируем не только пресс: важны стабилизация позвоночника, контроль таза и сопротивление вращению.</p></div>
+ <div class="panel"><b>Кардио</b><p class="muted">Умеренный темп: дыхание учащается, но ты можешь говорить короткими фразами. Начинай с 10–20 минут.</p></div>
+ <div class="panel"><b>Колени</b><p class="muted">Не продолжай упражнение через боль. Снизь нагрузку или замени движение на безболезненное; при повторяющейся боли обратись к специалисту.</p></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-screen="home" onclick="go('home')"><span>⌂</span>Главная</button>
+<button data-screen="library" onclick="go('library')"><span>▦</span>Упражнения</button>
+<button data-screen="builder" onclick="go('builder')"><span>＋</span>Сборка</button>
+<button data-screen="progress" onclick="go('progress')"><span>📈</span>Прогресс</button>
+<button data-screen="nutrition" onclick="go('nutrition')"><span>🥑</span>Питание</button>
+</nav>
+<script>
+const exercises=[
+['Ягодичный мост в тренажёре','Силовые','Ягодицы','3 × 12','Подложи валик на таз, верх спины на опору. Поднимай таз, сжимая ягодицы; не переразгибай поясницу.','🍑'],
+['Румынская тяга с гантелями','Силовые','Ягодицы и задняя поверхность бедра','2 × 12','Мягкие колени, таз назад, гантели близко к ногам. Спина нейтральная.','🏋️'],
+['Сгибание ног сидя','Силовые','Задняя поверхность бедра','3 × 12','Настрой ось тренажёра на уровень колена. Сгибай ноги плавно, не отрывая таз.','🦵'],
+['Разведение ног сидя','Силовые','Средняя ягодичная','2 × 15','Сядь ровно, разводи колени без рывков и медленно возвращай.','🍑'],
+['Отведение ноги назад в блоке','Силовые','Ягодицы','2 × 12 на ногу','Манжета на голени. Держи корпус стабильно и отводи ногу назад без прогиба поясницы.','🍑'],
+['Тяга верхнего блока','Силовые','Широчайшие мышцы спины','3 × 12','Зафиксируй бёдра. Тяни рукоять к верхней части груди, локти вниз. Не тяни за голову.','💪'],
+['Горизонтальная тяга','Силовые','Спина','3 × 12','Сохраняй ровную спину, тяни рукоять к животу, локти назад.','💪'],
+['Жим гантелей лёжа','Силовые','Грудь и трицепс','2 × 12','Стопы на полу. Выжимай гантели вверх, опускай подконтрольно до комфортной глубины.','🏋️'],
+['Жим гантелей сидя','Силовые','Плечи','2 × 12','Спина опирается на спинку. Выжимай гантели над плечами, не прогибай поясницу.','💪'],
+['Разгибание рук на блоке','Силовые','Трицепс','2 × 12','Локти рядом с корпусом, разгибай руки вниз без раскачивания.','💪'],
+['Dead Bug','Кор','Глубокие мышцы живота','3 × 10 на сторону','Лёжа на спине, опускай противоположные руку и ногу. Держи поясницу под контролем.','🎯'],
+['Планка на предплечьях','Кор','Весь корпус','3 × 20–30 сек','Локти под плечами, тело прямое, живот собран. Не провисай в пояснице.','🎯'],
+['Обратные скручивания','Кор','Прямая мышца живота','2 × 12','Согни колени и мягко подкручивай таз к рёбрам. Не раскачивай ноги.','🎯'],
+['Bird Dog','Кор','Стабилизаторы корпуса','2 × 10 на сторону','На четвереньках вытягивай противоположные руку и ногу, не разворачивая таз.','🎯'],
+['Pallof Press','Кор','Косые мышцы и стабилизаторы','2 × 12 на сторону','Встань боком к блоку, выжимай рукоять от груди, не позволяя корпусу вращаться.','🎯'],
+['Боковая планка','Кор','Косые мышцы живота','2 × 15–25 сек на сторону','Локоть под плечом, поднимай таз и сохраняй прямую линию тела.','🎯'],
+['Ходьба на дорожке','Кардио','Выносливость','10–20 минут','Умеренный темп. Небольшой наклон только если коленям комфортно.','🏃‍♀️'],
+['Велотренажёр','Кардио','Выносливость','10–20 минут','Настрой сиденье так, чтобы колено оставалось слегка согнутым в нижней точке.','🚴'],
+['Эллиптический тренажёр','Кардио','Выносливость','10–15 минут','Держи корпус ровно, двигайся в комфортном темпе.','🚴'],
+['Кошка-корова','Восстановление','Мобильность позвоночника','8–10 повторов','На четвереньках плавно округляй и разгибай спину без резких движений.','🧘'],
+['Растяжка ягодиц','Восстановление','Ягодичные мышцы','20–30 сек','Удерживай комфортное положение, без боли и пружинящих движений.','🧘'],
+['Растяжка сгибателей бедра','Восстановление','Передняя поверхность бедра','20–30 сек','Небольшой выпад, мягко подкрути таз, не прогибай поясницу.','🧘']
+];
+const $=id=>document.getElementById(id);let category='Все',plan=[],session=[],completed=new Set(),timer=90,tick=null,photos=[],data={sessions:[],weights:[],foods:[],goals:{cal:1700,p:110,f:55,c:180}};
+try{data={...data,...JSON.parse(localStorage.getItem('gwv-pwa-v1')||'{}')}}catch(e){}
+function save(){try{localStorage.setItem('gwv-pwa-v1',JSON.stringify(data))}catch(e){alert('Память браузера заполнена. Удали часть фото или сохрани их отдельно.')}}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-screen]').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));if(id==='library')renderLibrary();if(id==='builder')renderPlan();if(id==='progress')renderProgress();if(id==='nutrition')renderFood();if(id==='home')renderHome()}
+function filterCat(c){category=c;go('library');document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat===c))}
+function renderLibrary(){let q=$('search').value.toLowerCase();let list=exercises.map((x,i)=>({x,i})).filter(o=>(category==='Все'||o.x[1]===category)&&o.x[0].toLowerCase().includes(q));$('libraryList').innerHTML=list.map(({x,i})=>`<article class="exercise"><div class="exhead"><div class="expic">${x[5]}</div><div style="min-width:0"><span class="tag">${x[1]}</span><h3 style="margin-top:6px">${x[0]}</h3><div class="small">${x[2]}</div><b style="font-size:12px;color:#b96d8d">${x[3]}</b></div></div><div class="exercise-detail"><b>Техника:</b> ${x[4]}</div><button class="btn full" onclick="addExercise(${i})">＋ Добавить в комплекс</button></article>`).join('')||'<p class="muted">Ничего не найдено.</p>'}
+function addExercise(i){if(!plan.includes(i))plan.push(i);renderPlan();alert('Упражнение добавлено 💗')}
+function renderPlan(){$('planCount').textContent=plan.length+' упражнений';$('builderCount').textContent=plan.length;$('planList').innerHTML=plan.map((i,n)=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${n+1}. ${exercises[i][0]}</b><div class="small">${exercises[i][3]}</div></div><button class="tab" onclick="removeExercise(${n})">Убрать</button></div>`).join('')||'Пока пусто. Добавь упражнения из библиотеки.'}
+function removeExercise(n){plan.splice(n,1);renderPlan()}
+function loadDay(d){let days={A:[0,1,2,4,3],B:[5,6,7,8,9,10,11],C:[0,1,5,2,12,13,16]};plan=[...days[d]];$('workoutName').value=({A:'День A — Ноги и ягодицы',B:'День B — Верх и кор',C:'День C — Всё тело'})[d];renderPlan();go('builder')}
+function startWorkout(){if(!plan.length)return alert('Добавь упражнения в комплекс.');session=[...plan];completed=new Set();$('workoutTitle').textContent=$('workoutName').value||'Моя тренировка';renderSession();go('workout')}
+function renderSession(){$('sessionList').innerHTML=session.map((i,n)=>`<div class="panel"><div class="row"><div><b>${n+1}. ${exercises[i][0]}</b><div class="small">${exercises[i][3]}</div></div><button class="tab" onclick="toggleDone(${n})">${completed.has(n)?'✓ Готово':'Отметить'}</button></div><p class="muted">${exercises[i][4]}</p><div class="setrow"><span class="small">Вес</span><input type="number" placeholder="кг"><input type="number" placeholder="повторы"><span class="small">1/3</span></div></div>`).join('');updateSession()}
+function toggleDone(n){completed.has(n)?completed.delete(n):completed.add(n);renderSession()}
+function updateSession(){$('sessionCount').textContent=completed.size+'/'+session.length;$('sessionBar').style.width=(completed.size/session.length*100)+'%'}
+function finishWorkout(){if(!confirm('Сохранить тренировку?'))return;data.sessions.unshift({name:$('workoutTitle').textContent,date:new Date().toLocaleDateString('ru-RU'),done:completed.size,total:session.length});save();renderHome();go('progress')}
+function setTime(n){timer=n;showClock()}
+function showClock(){$('clock').textContent=String(Math.floor(timer/60)).padStart(2,'0')+':'+String(timer%60).padStart(2,'0')}
+function toggleTimer(){if(tick){clearInterval(tick);tick=null;$('timerButton').textContent='Продолжить';return}$('timerButton').textContent='Пауза';tick=setInterval(()=>{timer--;showClock();if(timer<=0){clearInterval(tick);tick=null;$('timerButton').textContent='Старт';if(navigator.vibrate)navigator.vibrate([200,100,200]);alert('Время отдыха закончилось 💗')}},1000)}
+function resetTimer(){clearInterval(tick);tick=null;timer=90;showClock();$('timerButton').textContent='Старт'}
+function addWeight(){let v=Number($('weightValue').value);if(!v)return alert('Введи вес');data.weights.push({v,date:new Date().toLocaleDateString('ru-RU')});save();$('weightValue').value='';renderProgress();renderHome()}
+function renderProgress(){$('totalSessions').textContent=data.sessions.length;$('currentWeight').textContent=data.weights.length?data.weights.at(-1).v+' кг':'—';$('weightHistory').innerHTML=data.weights.slice().reverse().map(x=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${x.date}</span><b>${x.v} кг</b></div>`).join('')||'Пока нет измерений.';$('history').innerHTML=data.sessions.map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)">${x.date} · ${x.name} · ${x.done}/${x.total}</div>`).join('')||'Пока нет тренировок.'}
+function renderHome(){$('homeSessions').textContent=data.sessions.length;$('homeWeight').textContent=data.weights.length?data.weights.at(-1).v+' кг':'—'}
+$('photoFile').addEventListener('change',e=>{[...e.target.files].forEach(file=>{let reader=new FileReader();reader.onload=()=>{photos.push({src:reader.result,date:new Date().toLocaleDateString('ru-RU')});renderPhotos()};reader.readAsDataURL(file)});e.target.value=''});
+function renderPhotos(){$('photoGrid').innerHTML=photos.map((p,i)=>`<div><img class="photo" src="${p.src}"><div class="row small"><span>${p.date}</span><button class="tab" onclick="photos.splice(${i},1);renderPhotos()">Удалить</button></div></div>`).join('')||'<p class="muted">Здесь появятся твои фото.</p>'}
+function saveGoals(){data.goals={cal:+$('goalCal').value||1700,p:+$('goalP').value||110,f:+$('goalF').value||55,c:+$('goalC').value||180};save();renderFood()}
+function addFood(){let name=$('foodName').value.trim();if(!name)return alert('Введи название блюда');data.foods.push({name,cal:+$('foodCal').value||0,p:+$('foodP').value||0,f:+$('foodF').value||0,c:+$('foodC').value||0});save();['foodName','foodCal','foodP','foodF','foodC'].forEach(id=>$(id).value='');renderFood()}
+function renderFood(){let g=data.goals;[['goalCal','cal'],['goalP','p'],['goalF','f'],['goalC','c']].forEach(([id,k])=>$(id).value=g[k]);let sum=k=>data.foods.reduce((a,x)=>a+x[k],0);$('calTotal').textContent=sum('cal')+' ккал';$('macroSummary').innerHTML=[['Белки','p','г'],['Жиры','f','г'],['Углеводы','c','г']].map(([name,k,u])=>`<div><div class="small">${name}</div><b>${sum(k)} / ${g[k]} ${u}</b><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,sum(k)/Math.max(1,g[k])*100)}%"></i></div></div>`).join('');$('foodList').innerHTML=data.foods.map((x,i)=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${x.name}</b><div class="small">${x.cal} ккал · Б ${x.p} / Ж ${x.f} / У ${x.c}</div></div><button class="tab" onclick="data.foods.splice(${i},1);save();renderFood()">Удалить</button></div>`).join('')||'Пока нет записей.'}
+renderLibrary();renderPlan();renderHome();renderProgress();renderFood();showClock();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>\n</body></html>

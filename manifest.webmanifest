@@ -1,0 +1,10 @@
+{
+  "name": "Gym with Vika",
+  "short_name": "Gym with Vika",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#d982a5",
+  "description": "Личный фитнес-дневник и план тренировок."
+}
